@@ -1,0 +1,25 @@
+{
+  "model": "gpt-image-1",
+  "prompt": "Cinematic cyberpunk-realism concept: a young person wearing over-ear headphones in a dark neon room. A transparent AI interface floats in front, scanning their face and showing mood indicators labeled Happy, Focused, Sad. The environment reacts to emotion: HAPPY = bright orange, pink, and gold with upbeat pulsing music bars; SAD/TIRED = blue and purple with a soft slow waveform ribbon. Include on-screen text: ‘Mood Synced – Feel the Music You Are.’ Smooth lighting gradients, holographic effects, reflective glass and metal, semi-anime aesthetic, shallow depth of field.",
+  "size": "1792x1024",
+  "n": 1,
+  "background": "transparent",
+  "metadata": {
+    "project": "enterprise_ai_demo1_websearch",
+    "concept": "ai_emotion_reactive_music_player",
+    "variants": [
+      {
+        "mood": "HAPPY",
+        "add": "warm vibrant orange-pink-gold glow, upbeat rhythmic bars, energetic pulse"
+      },
+      {
+        "mood": "SAD",
+        "add": "deep blue and purple ambiance, soft slow waveform ribbons, introspective calm"
+      }
+    ],
+    "palettes": {
+      "happy": ["#FFB300", "#FF6EC7", "#FF7A00", "#FFD166"],
+      "sad": ["#476DFF", "#7A42FF", "#3F2B96", "#6EC1FF"]
+    }
+  }
+}

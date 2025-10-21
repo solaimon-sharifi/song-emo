@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Emotion‑Reactive Music Player – UI Mock</title>
+  <style>
+    :root {
+      --bg-happy-1: #1a0b00;
+      --bg-happy-2: #3b1200;
+      --glow-happy: #ff7a00;
+      --accent-happy: #ff6ec7;
+
+      --bg-sad-1: #05051a;
+      --bg-sad-2: #0b1033;
+      --glow-sad: #476dff;
+      --accent-sad: #7a42ff;
+
+      --glass: rgba(255,255,255,0.09);
+      --glass-stroke: rgba(255,255,255,0.18);
+      --text: #e9ecff;
+      --muted: #a6b0d6;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 70% 20%, rgba(255,255,255,0.05), transparent 60%),
+                  radial-gradient(900px 500px at 20% 80%, rgba(255,255,255,0.04), transparent 60%),
+                  linear-gradient(160deg, var(--bg-sad-1), var(--bg-sad-2));
+      overflow: hidden;
+      transition: background 800ms ease;
+    }
+    body.happy {
+      background: radial-gradient(1200px 600px at 70% 20%, rgba(255,200,150,0.08), transparent 60%),
+                  radial-gradient(900px 500px at 20% 80%, rgba(255,120,60,0.08), transparent 60%),
+                  linear-gradient(165deg, var(--bg-happy-1), var(--bg-happy-2));
+    }
+
+    .city-bokeh {
+      position: fixed; inset: -10% -10% auto -10%; height: 60%;
+      pointer-events: none; filter: blur(6px) saturate(1.2);
+      background:
+        radial-gradient(12px 12px at 10% 70%, rgba(255,190,0,0.5), transparent 60%),
+        radial-gradient(10px 10px at 20% 40%, rgba(120,140,255,0.45), transparent 60%),
+        radial-gradient(14px 14px at 40% 65%, rgba(255,90,180,0.45), transparent 60%),
+        radial-gradient(9px 9px at 70% 45%, rgba(90,150,255,0.45), transparent 60%),
+        radial-gradient(8px 8px at 85% 30%, rgba(255,110,90,0.5), transparent 60%);
+      opacity: 0.5;
+    }
+
+    .stage {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      perspective: 1200px; perspective-origin: 50% 40%;
+    }
+
+    .desk {
+      position: absolute; bottom: 6vh; left: 50%; transform: translateX(-50%);
+      width: min(1100px, 85vw); height: 180px; border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6), inset 0 0 60px rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px) saturate(1.2);
+    }
+
+    .subject {
+      position: relative; width: 240px; height: 340px; border-radius: 24px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-stroke);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      transform: rotateY(-10deg) rotateX(3deg);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+    .subject::before { /* headphone silhouette glow */
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(120px 120px at 60% 35%, rgba(255,255,255,0.12), transparent 60%),
+        radial-gradient(70px 70px at 72% 32%, rgba(255,255,255,0.2), transparent 60%);
+      filter: blur(8px);
+    }
+
+    .hud {
+      position: absolute; left: calc(50% + 200px); top: 50%; transform: translateY(-50%) rotateY(6deg);
+      width: min(560px, 42vw); border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--glass-stroke);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 0 40px rgba(255,255,255,0.05);
+      padding: 18px 18px 12px 18px; color: var(--text);
+      backdrop-filter: blur(10px) saturate(1.2);
+    }
+
+    .hud-title {
+      font-weight: 700; letter-spacing: 0.2px; font-size: 14px; color: var(--muted);
+      margin-bottom: 8px; text-transform: uppercase;
+    }
+
+    .scan-line {
+      height: 2px; width: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: scan 2.2s linear infinite;
+    }
+    @keyframes scan { to { filter: hue-rotate(360deg); } }
+
+    .moods { display: flex; gap: 10px; margin: 12px 0 14px; }
+    .chip {
+      padding: 8px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      background: var(--glass); border: 1px solid var(--glass-stroke);
+      box-shadow: inset 0 0 16px rgba(255,255,255,0.06);
+    }
+    .chip.active.happy { color: #ffd6a1; text-shadow: 0 0 12px var(--glow-happy); border-color: rgba(255,140,60,0.6); }
+    .chip.active.sad { color: #c6d0ff; text-shadow: 0 0 12px var(--glow-sad); border-color: rgba(71,109,255,0.5); }
+
+    .visualizer {
+      display: grid; grid-template-columns: repeat(36, 1fr); gap: 3px; height: 84px;
+      align-items: end; margin-top: 8px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5));
+    }
+    .bar {
+      height: 10px; border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.2));
+      box-shadow: 0 0 18px rgba(255,255,255,0.15);
+      animation: bounce 1200ms ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    @keyframes bounce { 50% { transform: scaleY(1.8); } }
+
+    body.happy .bar { background: linear-gradient(180deg, #ffd6a1, rgba(255,145,65,0.4)); animation-duration: 700ms; }
+    body.sad .bar { background: linear-gradient(180deg, #c6d0ff, rgba(120,150,255,0.35)); animation-duration: 2000ms; }
+
+    .wave {
+      position: relative; height: 74px; margin-top: 10px; opacity: 0.9;
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 20%, rgba(255,255,255,0.12) 40%,
+        rgba(255,255,255,0.18) 60%, rgba(255,255,255,0) 100%);
+      mask-image: radial-gradient(120% 100% at 50% 50%, black 60%, transparent 100%);
+      filter: blur(0.3px) saturate(1.1);
+      animation: drift 10s ease-in-out infinite;
+    }
+    @keyframes drift { 50% { transform: translateY(-6px); } }
+
+    .tagline {
+      margin-top: 14px; font-weight: 700; letter-spacing: 0.2px;
+      text-shadow: 0 0 18px rgba(255,255,255,0.2);
+    }
+
+    .controls {
+      position: fixed; top: 14px; right: 14px; display: flex; gap: 10px;
+    }
+    .btn {
+      padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.2px;
+      background: var(--glass); color: var(--text);
+      border: 1px solid var(--glass-stroke); cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .btn:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body class="sad">
+  <div class="controls">
+    <button class="btn" onclick="setMood('happy')">Happy</button>
+    <button class="btn" onclick="setMood('sad')">Sad/Tired</button>
+  </div>
+  <div class="city-bokeh"></div>
+  <div class="stage">
+    <div class="subject"></div>
+    <div class="hud" aria-label="Transparent AI interface">
+      <div class="hud-title">Face Scan • Mood Indicators</div>
+      <div class="scan-line"></div>
+      <div class="moods">
+        <div class="chip active happy">Happy</div>
+        <div class="chip">Focused</div>
+        <div class="chip active sad">Sad</div>
+      </div>
+      <div class="visualizer" aria-label="Music bars">
+        <!-- 36 bars -->
+        <div class="bar" style="animation-delay: 0ms"></div>
+        <div class="bar" style="animation-delay: 40ms"></div>
+        <div class="bar" style="animation-delay: 80ms"></div>
+        <div class="bar" style="animation-delay: 120ms"></div>
+        <div class="bar" style="animation-delay: 160ms"></div>
+        <div class="bar" style="animation-delay: 200ms"></div>
+        <div class="bar" style="animation-delay: 240ms"></div>
+        <div class="bar" style="animation-delay: 280ms"></div>
+        <div class="bar" style="animation-delay: 320ms"></div>
+        <div class="bar" style="animation-delay: 360ms"></div>
+        <div class="bar" style="animation-delay: 400ms"></div>
+        <div class="bar" style="animation-delay: 440ms"></div>
+        <div class="bar" style="animation-delay: 480ms"></div>
+        <div class="bar" style="animation-delay: 520ms"></div>
+        <div class="bar" style="animation-delay: 560ms"></div>
+        <div class="bar" style="animation-delay: 600ms"></div>
+        <div class="bar" style="animation-delay: 640ms"></div>
+        <div class="bar" style="animation-delay: 680ms"></div>
+        <div class="bar" style="animation-delay: 720ms"></div>
+        <div class="bar" style="animation-delay: 760ms"></div>
+        <div class="bar" style="animation-delay: 800ms"></div>
+        <div class="bar" style="animation-delay: 840ms"></div>
+        <div class="bar" style="animation-delay: 880ms"></div>
+        <div class="bar" style="animation-delay: 920ms"></div>
+        <div class="bar" style="animation-delay: 960ms"></div>
+        <div class="bar" style="animation-delay: 1000ms"></div>
+        <div class="bar" style="animation-delay: 1040ms"></div>
+        <div class="bar" style="animation-delay: 1080ms"></div>
+        <div class="bar" style="animation-delay: 1120ms"></div>
+        <div class="bar" style="animation-delay: 1160ms"></div>
+        <div class="bar" style="animation-delay: 1200ms"></div>
+        <div class="bar" style="animation-delay: 1240ms"></div>
+        <div class="bar" style="animation-delay: 1280ms"></div>
+        <div class="bar" style="animation-delay: 1320ms"></div>
+        <div class="bar" style="animation-delay: 1360ms"></div>
+        <div class="bar" style="animation-delay: 1400ms"></div>
+      </div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="tagline">Mood Synced – Feel the Music You Are.</div>
+    </div>
+    <div class="desk"></div>
+  </div>
+  <script>
+    function setMood(m) {
+      const b = document.body;
+      b.classList.remove('happy','sad');
+      b.classList.add(m === 'happy' ? 'happy' : 'sad');
+    }
+  </script>
+</body>
+</html>

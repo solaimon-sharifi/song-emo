@@ -1,0 +1,134 @@
+{
+  "emotion_states": [
+    {
+      "name": "high_confidence_happy",
+      "mood": "happy",
+      "confidence": 0.92,
+      "intensity": 0.85,
+      "expected_tempo_range": [120, 140],
+      "expected_genres": ["pop", "dance", "funk", "indie"],
+      "expected_energy_min": 0.7
+    },
+    {
+      "name": "moderate_sad",
+      "mood": "sad",
+      "confidence": 0.75,
+      "intensity": 0.55,
+      "expected_tempo_range": [60, 85],
+      "expected_genres": ["ambient", "acoustic", "lo-fi", "classical"],
+      "expected_energy_max": 0.5
+    },
+    {
+      "name": "deep_focus",
+      "mood": "focused",
+      "confidence": 0.88,
+      "intensity": 0.78,
+      "expected_tempo_range": [90, 110],
+      "expected_genres": ["lo-fi", "electronic", "ambient", "instrumental"],
+      "expected_visualizer_speed_min": 0.7
+    },
+    {
+      "name": "low_intensity_energetic",
+      "mood": "energetic",
+      "confidence": 0.82,
+      "intensity": 0.45,
+      "expected_tempo_range": [140, 180],
+      "expected_genres": ["EDM", "drum and bass", "rock", "hip-hop"],
+      "expected_energy_min": 0.7
+    },
+    {
+      "name": "calm_relaxed",
+      "mood": "calm",
+      "confidence": 0.89,
+      "intensity": 0.65,
+      "expected_tempo_range": [50, 75],
+      "expected_genres": ["ambient", "new age", "nature sounds", "meditation"],
+      "expected_energy_max": 0.4
+    },
+    {
+      "name": "neutral_baseline",
+      "mood": "neutral",
+      "confidence": 0.70,
+      "intensity": 0.50,
+      "expected_tempo_range": [85, 115],
+      "expected_genres": ["pop", "indie", "acoustic", "jazz"],
+      "expected_visualizer_speed": 1.0
+    },
+    {
+      "name": "edge_case_low_confidence",
+      "mood": "happy",
+      "confidence": 0.55,
+      "intensity": 0.80,
+      "should_fail_threshold": true
+    },
+    {
+      "name": "edge_case_high_intensity",
+      "mood": "energetic",
+      "confidence": 0.95,
+      "intensity": 0.98,
+      "expected_energy_min": 0.9
+    },
+    {
+      "name": "edge_case_low_intensity",
+      "mood": "sad",
+      "confidence": 0.85,
+      "intensity": 0.15,
+      "expected_energy_max": 0.3
+    }
+  ],
+  "color_palettes": {
+    "happy": {
+      "primary": "#FFB300",
+      "glow": "#FF9940",
+      "background_start": "#1a0b00"
+    },
+    "sad": {
+      "primary": "#476DFF",
+      "glow": "#6688FF",
+      "background_start": "#05051a"
+    },
+    "focused": {
+      "primary": "#00D9FF",
+      "glow": "#33E0FF",
+      "background_start": "#001a1f"
+    },
+    "energetic": {
+      "primary": "#FF2E63",
+      "glow": "#FF5588",
+      "background_start": "#1a0000"
+    },
+    "calm": {
+      "primary": "#80E0A0",
+      "glow": "#A0FFD0",
+      "background_start": "#0a1a0a"
+    },
+    "neutral": {
+      "primary": "#B0B0B0",
+      "glow": "#D0D0D0",
+      "background_start": "#0a0a0a"
+    }
+  },
+  "visualizer_test_cases": [
+    {
+      "name": "happy_upbeat_bars",
+      "mood": "happy",
+      "energy": 0.85,
+      "expected_bar_count": 36,
+      "expected_variation_high": true,
+      "expected_delay_pattern": "staggered"
+    },
+    {
+      "name": "sad_slow_waveform",
+      "mood": "sad",
+      "energy": 0.30,
+      "expected_waveform_smoothness_min": 0.7,
+      "expected_drift_speed_max": 0.3
+    },
+    {
+      "name": "focused_balanced",
+      "mood": "focused",
+      "energy": 0.60,
+      "expected_visualizer_speed_range": [0.7, 1.1]
+    }
+  ]
+}
